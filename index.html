@@ -187,6 +187,14 @@ label.lab{font-size:14px;font-weight:700;color:var(--ink2);display:block;margin-
 .q-card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:20px}
 .q-step{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.06em}
 .q-title{font-size:20px;font-weight:800;line-height:1.5;margin:6px 0 8px}
+.q-tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff;background:#6b7280}
+.q-tag.content{background:var(--coral)}.q-tag.form{background:var(--pri)}.q-tag.compare{background:var(--violet)}.q-tag.feeling{background:var(--gold);color:#16182a}
+.helper{background:#f7f7fa;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.helper .hl{font-size:13px;font-weight:800;margin-bottom:6px}
+.frame-btn{display:block;width:100%;text-align:left;border:1.5px dashed #c9cdd6;background:#fff;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px;cursor:pointer}
+.frame-btn:active,.word:active{transform:scale(.97)}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.word{border:1.5px solid #d8c48f;background:#fff8e6;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;cursor:pointer}
 .q-hint{background:var(--gold2);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;margin-bottom:12px}
 .answer{width:100%;min-height:230px;font-size:17px;line-height:1.75;padding:14px;border:2px solid var(--line);border-radius:12px;resize:vertical;outline:none}
 .answer:focus{border-color:var(--gold)}
@@ -471,133 +479,158 @@ const ARTWORKS = {
  }
 };
 ARTWORKS.A.img = IMGS.A; ARTWORKS.B.img = IMGS.B;
-const STEPS = [{"id":"A","title":"STEP 1 · 작품 A 분석","art":["A"]},{"id":"B","title":"STEP 2 · 작품 B 분석","art":["B"]},{"id":"C","title":"STEP 3 · 두 작품 비교 감상","art":["A","B"]},{"id":"D","title":"STEP 4 · 종합 감상","art":["A","B"]}];
+const STEPS = [{"id": "A", "title": "STEP 1 · 작품 A 살펴보기", "art": ["A"]}, {"id": "B", "title": "STEP 2 · 작품 B 살펴보기", "art": ["B"]}, {"id": "C", "title": "STEP 3 · 두 작품 비교하기", "art": ["A", "B"]}];
 const QUESTIONS = [
  {
   "id": "A1",
   "step": "A",
   "kind": "content",
-  "text": "작품 A의 소재는 무엇인가요? 그림 속에 무엇이 그려져 있는지 찾아 써 보세요.",
-  "hint": "꽃, 꽃병, 탁자, 배경처럼 눈에 보이는 것을 빠짐없이 찾아보세요."
+  "tag": "내용",
+  "text": "작품 A에는 무엇이 그려져 있나요? 보이는 것을 모두 써 보세요.",
+  "hint": "꽃만 쓰지 말고, 꽃병·탁자·배경까지 찾아보면 더 좋아요.",
+  "frames": [
+   "작품 A에는 ___, ___, ___이(가) 그려져 있어요.",
+   "가운데에 ___이(가) 있고, 아래에는 ___이(가) 있어요."
+  ],
+  "words": [
+   "해바라기",
+   "잎",
+   "꽃병",
+   "탁자",
+   "천",
+   "배경",
+   "서명"
+  ]
  },
  {
   "id": "A2",
   "step": "A",
-  "kind": "content",
-  "text": "작품 A이(가) 나타내고자 하는 주제나 생각은 무엇이라고 생각하나요? 그렇게 생각한 까닭도 함께 써 보세요.",
-  "hint": "정답은 하나가 아니에요. “~을 표현한 것 같다. 왜냐하면 ~이 보이기 때문이다.”처럼 써 보세요."
- },
- {
-  "id": "A3",
-  "step": "A",
   "kind": "form",
-  "text": "작품 A에는 어떤 재료와 용구가 사용되었나요?",
-  "hint": "위에 있는 작품 정보를 참고해도 좋아요."
- },
- {
-  "id": "A4",
-  "step": "A",
-  "kind": "form",
-  "text": "작품 A에서 어떤 표현 방법이 나타나나요? 붓질, 물감을 칠한 방법 등을 자세히 살펴보고 써 보세요.",
-  "hint": "그림을 크게 확대해서 붓 자국의 길이, 두께, 방향을 살펴보세요."
- },
- {
-  "id": "A5",
-  "step": "A",
-  "kind": "form",
-  "text": "작품 A에서 어떤 조형 요소(점·선·면·형·색·질감 등)와 조형 원리(강조·대비·반복·균형·조화 등)를 발견할 수 있나요? 그림의 어느 부분에서 찾았는지도 써 보세요.",
-  "hint": "요소나 원리의 이름과 함께, 그것을 찾은 부분을 꼭 함께 써요."
- },
- {
-  "id": "A6",
-  "step": "A",
-  "kind": "feature",
-  "text": "작품 A의 특징을 구체적으로 설명해 보세요. 작품에서 발견한 부분을 근거로 들어 써 보세요.",
-  "hint": "위에서 찾은 내용과 형식을 모아, 이 작품만의 특징을 정리해 보세요."
+  "tag": "형식",
+  "text": "작품 A는 어떻게 그렸나요? 색이나 붓질에서 눈에 띄는 점을 써 보세요.",
+  "hint": "그림을 크게 확대해서 색과 붓 자국을 살펴보세요. 한 가지만 자세히 써도 괜찮아요.",
+  "frames": [
+   "___색을 많이 써서 ___ 느낌이 나요.",
+   "붓 자국이 ___하게 보여요.",
+   "___ 부분은 ___하게 칠했어요."
+  ],
+  "words": [
+   "노란색",
+   "빨간색",
+   "초록색",
+   "보라색",
+   "여러 가지 색",
+   "짧은 붓질",
+   "부드럽게",
+   "거칠게",
+   "캔버스에 유화"
+  ]
  },
  {
   "id": "B1",
   "step": "B",
   "kind": "content",
-  "text": "작품 B의 소재는 무엇인가요? 그림 속에 무엇이 그려져 있는지 찾아 써 보세요.",
-  "hint": "꽃, 꽃병, 탁자, 배경처럼 눈에 보이는 것을 빠짐없이 찾아보세요."
+  "tag": "내용",
+  "text": "작품 B에는 무엇이 그려져 있나요? 보이는 것을 모두 써 보세요.",
+  "hint": "꽃 한 송이 한 송이의 모습도 살펴보세요. 모두 똑같이 생겼나요?",
+  "frames": [
+   "작품 B에는 ___, ___, ___이(가) 그려져 있어요.",
+   "꽃 중에는 ___ 꽃도 있고 ___ 꽃도 있어요."
+  ],
+  "words": [
+   "해바라기",
+   "꽃병",
+   "탁자",
+   "노란 배경",
+   "활짝 핀 꽃",
+   "시든 꽃",
+   "서명"
+  ]
  },
  {
   "id": "B2",
   "step": "B",
-  "kind": "content",
-  "text": "작품 B이(가) 나타내고자 하는 주제나 생각은 무엇이라고 생각하나요? 그렇게 생각한 까닭도 함께 써 보세요.",
-  "hint": "정답은 하나가 아니에요. “~을 표현한 것 같다. 왜냐하면 ~이 보이기 때문이다.”처럼 써 보세요."
- },
- {
-  "id": "B3",
-  "step": "B",
   "kind": "form",
-  "text": "작품 B에는 어떤 재료와 용구가 사용되었나요?",
-  "hint": "위에 있는 작품 정보를 참고해도 좋아요."
- },
- {
-  "id": "B4",
-  "step": "B",
-  "kind": "form",
-  "text": "작품 B에서 어떤 표현 방법이 나타나나요? 붓질, 물감을 칠한 방법 등을 자세히 살펴보고 써 보세요.",
-  "hint": "그림을 크게 확대해서 붓 자국의 길이, 두께, 방향을 살펴보세요."
- },
- {
-  "id": "B5",
-  "step": "B",
-  "kind": "form",
-  "text": "작품 B에서 어떤 조형 요소(점·선·면·형·색·질감 등)와 조형 원리(강조·대비·반복·균형·조화 등)를 발견할 수 있나요? 그림의 어느 부분에서 찾았는지도 써 보세요.",
-  "hint": "요소나 원리의 이름과 함께, 그것을 찾은 부분을 꼭 함께 써요."
- },
- {
-  "id": "B6",
-  "step": "B",
-  "kind": "feature",
-  "text": "작품 B의 특징을 구체적으로 설명해 보세요. 작품에서 발견한 부분을 근거로 들어 써 보세요.",
-  "hint": "위에서 찾은 내용과 형식을 모아, 이 작품만의 특징을 정리해 보세요."
+  "tag": "형식",
+  "text": "작품 B는 어떻게 그렸나요? 색이나 붓질에서 눈에 띄는 점을 써 보세요.",
+  "hint": "작품 A와 비교하면서 보면 더 잘 보여요. 한 가지만 자세히 써도 괜찮아요.",
+  "frames": [
+   "___색을 많이 써서 ___ 느낌이 나요.",
+   "물감을 ___하게 발라서 붓 자국이 ___ 보여요.",
+   "꽃과 꽃병의 테두리에 ___이(가) 있어요."
+  ],
+  "words": [
+   "노란색",
+   "주황색",
+   "갈색",
+   "파란 선",
+   "두껍게",
+   "울퉁불퉁",
+   "윤곽선",
+   "캔버스에 유화"
+  ]
  },
  {
   "id": "C1",
   "step": "C",
   "kind": "compare",
-  "text": "두 작품의 ‘내용’에서 공통점은 무엇인가요?",
-  "hint": "두 작품 모두에 그려진 것, 두 작품이 함께 나타내는 것을 찾아보세요."
+  "tag": "비교 · 내용",
+  "text": "두 작품에 똑같이 그려진 것은 무엇인가요?",
+  "hint": "두 그림에 모두 있는 것을 찾아보세요.",
+  "frames": [
+   "두 작품 모두 ___을(를) 그렸어요.",
+   "두 작품 모두 ___ 위에 ___이(가) 놓여 있어요."
+  ],
+  "words": [
+   "해바라기",
+   "꽃병",
+   "탁자",
+   "꽃을 그린 그림"
+  ]
  },
  {
   "id": "C2",
   "step": "C",
   "kind": "compare",
-  "text": "두 작품의 ‘내용’에서 차이점은 무엇인가요?",
-  "hint": "같은 소재라도 무엇을 더 중심으로 그렸는지, 꽃의 모습이 어떻게 다른지 살펴보세요."
+  "tag": "비교 · 형식",
+  "text": "두 작품은 어떻게 다르게 그렸나요? 다른 점을 한 가지 이상 써 보세요.",
+  "hint": "배경 색, 사용한 색, 붓질을 비교해 보세요.",
+  "frames": [
+   "작품 A는 ___, 작품 B는 ___.",
+   "작품 A의 배경은 ___색이고, 작품 B의 배경은 ___색이에요.",
+   "작품 A는 붓질이 ___, 작품 B는 ___."
+  ],
+  "words": [
+   "배경 색",
+   "여러 가지 색",
+   "노란색으로 가득",
+   "부드러운 붓질",
+   "두꺼운 붓질",
+   "윤곽선",
+   "꽃의 모습"
+  ]
  },
  {
   "id": "C3",
   "step": "C",
-  "kind": "compare",
-  "text": "두 작품의 ‘형식’에서 공통점은 무엇인가요?",
-  "hint": "재료, 그림의 종류, 배치 등에서 같은 점을 찾아보세요."
- },
- {
-  "id": "C4",
-  "step": "C",
-  "kind": "compare",
-  "text": "두 작품의 ‘형식’에서 차이점은 무엇인가요?",
-  "hint": "배경의 색, 사용한 색, 붓질, 꽃과 꽃병의 배치를 비교해 보세요."
- },
- {
-  "id": "C5",
-  "step": "C",
-  "kind": "compare",
-  "text": "두 작품을 비교했을 때, 표현 방법에 따라 작품의 특징과 느낌은 어떻게 다른가요?",
-  "hint": "“A는 ~하게 표현해서 ~한 느낌이고, B는 ~하게 표현해서 ~한 느낌이다.”처럼 써 보세요."
- },
- {
-  "id": "D1",
-  "step": "D",
-  "kind": "summary",
-  "text": "두 작품의 내용과 형식을 종합적으로 비교하여, 두 작품의 특징을 설명하는 글을 써 보세요.",
-  "hint": "소재와 주제, 재료와 표현 방법, 조형 요소와 원리를 모두 넣어 3~5문장으로 정리해 보세요."
+  "kind": "feeling",
+  "tag": "느낌 · 근거",
+  "text": "어느 작품이 더 마음에 드나요? 어떤 느낌이 드는지, 그렇게 느낀 까닭을 그림 속에서 찾아 써 보세요.",
+  "hint": "정답은 없어요! ‘왜냐하면 ○○ 부분이 ~해서’처럼 그림 속 이유만 함께 쓰면 돼요.",
+  "frames": [
+   "나는 작품 ___이(가) 더 좋아요. ___한 느낌이 들어요.",
+   "왜냐하면 ___ 부분이 ___하기 때문이에요."
+  ],
+  "words": [
+   "화사한",
+   "따뜻한",
+   "강렬한",
+   "부드러운",
+   "생기 있는",
+   "쓸쓸한",
+   "시원한",
+   "밝은"
+  ]
  }
 ];
 const RUBRIC = [
@@ -606,42 +639,36 @@ const RUBRIC = [
   "label": "작품 A의 내용 분석",
   "max": 15,
   "questionIds": [
-   "A1",
-   "A2"
+   "A1"
   ],
-  "guide": "소재(해바라기, 꽃병, 탁자와 붉은 천, 배경)를 찾고, 주제나 생각을 작품 속 근거와 함께 해석했는가."
+  "guide": "소재(해바라기, 꽃병, 탁자와 붉은 천, 배경 등)를 찾았는가. 주제나 느낌을 함께 쓴 경우 C3와 함께 인정."
  },
  {
   "id": "A_form",
   "label": "작품 A의 형식 분석",
   "max": 15,
   "questionIds": [
-   "A3",
-   "A4",
-   "A5"
+   "A2"
   ],
-  "guide": "재료와 용구(캔버스, 유화 물감, 붓), 표현 방법(붓질의 특징), 조형 요소와 원리를 작품의 구체적 부분과 연결해 찾았는가."
+  "guide": "색, 붓질, 재료 등 ‘어떻게 그렸는지’를 그림의 부분과 연결해 찾았는가. 전문 용어(조형 요소·원리)를 쓰지 않아도 관찰한 내용이 맞으면 인정."
  },
  {
   "id": "B_content",
   "label": "작품 B의 내용 분석",
   "max": 15,
   "questionIds": [
-   "B1",
-   "B2"
+   "B1"
   ],
-  "guide": "소재(해바라기, 꽃병, 탁자, 노란 배경, 꽃의 여러 상태)를 찾고, 주제나 생각을 근거와 함께 해석했는가."
+  "guide": "소재(해바라기, 꽃병, 탁자, 노란 배경, 꽃의 여러 상태 등)를 찾았는가."
  },
  {
   "id": "B_form",
   "label": "작품 B의 형식 분석",
   "max": 15,
   "questionIds": [
-   "B3",
-   "B4",
-   "B5"
+   "B2"
   ],
-  "guide": "재료와 용구, 표현 방법(두꺼운 붓질, 윤곽선 등), 조형 요소와 원리를 작품의 구체적 부분과 연결해 찾았는가."
+  "guide": "색, 두꺼운 붓질, 윤곽선 등 ‘어떻게 그렸는지’를 그림의 부분과 연결해 찾았는가. 용어보다 관찰 내용을 중시."
  },
  {
   "id": "compare",
@@ -649,25 +676,21 @@ const RUBRIC = [
   "max": 25,
   "questionIds": [
    "C1",
-   "C2",
-   "C3",
-   "C4",
-   "C5",
-   "D1"
+   "C2"
   ],
-  "guide": "내용의 공통점·차이점과 형식의 공통점·차이점을 구분하여 비교했는가. 표현 방법의 차이를 느낌의 차이와 연결했는가."
+  "guide": "내용의 공통점(C1)과 형식의 차이점(C2)을 구분하여 비교했는가. 한 가지라도 정확하고 구체적이면 충분히 인정."
  },
  {
   "id": "evidence",
   "label": "작품의 특징을 근거로 설명하는 능력",
   "max": 15,
   "questionIds": [
-   "A6",
-   "B6",
-   "C5",
-   "D1"
+   "C3",
+   "A2",
+   "B2",
+   "C2"
   ],
-  "guide": "작품에서 실제로 볼 수 있는 시각적 단서(색, 붓질, 배치 등)를 근거로 들어 작품의 특징과 자신의 생각을 설명했는가."
+  "guide": "느낌이나 생각을 그림에서 실제로 볼 수 있는 단서(색, 붓질, 배치 등)를 들어 설명했는가."
  }
 ];
 const DEFAULT_BANDS = {"high":85,"mid":65};
@@ -1181,12 +1204,12 @@ function showAssessIntro() {
     ${st === 'returned' ? '<div class="warnbox">선생님이 다시 고칠 수 있게 돌려주었어요. 고친 뒤 다시 제출하세요.</div>' : ''}
     <div class="rules4"><div><b>① 관찰하기</b>그림을 크게 확대해 자세히 살펴봐요.</div><div><b>② 분석하기</b>내용(무엇을)과 형식(어떻게)으로 나누어 써요.</div><div><b>③ 근거 쓰기</b>“○○ 부분이 ○○해서”처럼 그림 속 근거를 함께 써요.</div><div><b>④ 비교하기</b>두 작품의 공통점과 차이점을 찾아요.</div></div>
     <div class="art-cards">${artCard('A')}${artCard('B')}</div>
-    <div class="warnbox mt">· 문항은 모두 ${QUESTIONS.length}개예요. 정답이 하나로 정해진 문제가 아니니 내가 발견한 것을 자신 있게 써요.<br>· 쓴 내용은 <b>자동으로 저장</b>돼요. 마지막 ‘최종 확인’에서 다시 보고 제출해요.<br>· 맞춤법보다 <b>작품을 얼마나 자세히 보고 설명했는지</b>가 중요해요.</div>
+    <div class="warnbox mt">· 문항은 모두 <b>${QUESTIONS.length}개</b>뿐이에요! 문항마다 <b>문장 예시</b>와 <b>낱말 도우미</b>가 있으니 눌러서 빈칸(___)을 채워 봐도 좋아요.<br>· 정답이 하나로 정해진 문제가 아니니 내가 발견한 것을 자신 있게 써요.<br>· 쓴 내용은 <b>자동으로 저장</b>돼요. 마지막 ‘최종 확인’에서 다시 보고 제출해요.<br>· 맞춤법보다 <b>작품을 얼마나 자세히 보고 설명했는지</b>가 중요해요.</div>
     <div class="row mt" style="justify-content:flex-end"><button class="btn gold lg" id="goQ">${started ? '이어서 쓰기 →' : '감상 보고서 쓰기 시작 →'}</button></div></div>`);
   bindNav();
   $('#goQ').onclick = () => { const i = QUESTIONS.findIndex(q => !String(S.assess.answers[q.id] || '').trim()); AS.idx = i < 0 ? 0 : i; showQuestion(); };
 }
-const STEP_SHORT = { A: '작품 A', B: '작품 B', C: '비교', D: '종합' };
+const STEP_SHORT = { A: '작품 A', B: '작품 B', C: '비교' };
 function showQuestion() {
   S.view = 'assess'; const q = QUESTIONS[AS.idx], step = STEPS.find(s => s.id === q.step), inStep = QUESTIONS.filter(x => x.step === q.step), ans = S.assess.answers;
   let dots = '', prev = null;
@@ -1195,13 +1218,25 @@ function showQuestion() {
   app().innerHTML = shell('assess', `<div class="bar"><i style="width:${Math.round(filled / QUESTIONS.length * 100)}%"></i></div>
     <div class="dots">${dots}<button class="rv" data-i="review">최종 확인</button></div>
     <div class="q-layout"><div class="viewer" id="viewer"></div>
-      <div class="q-card"><div class="q-step">${esc(step.title)} · ${inStep.indexOf(q) + 1}/${inStep.length}</div><div class="q-title">${q.id}. ${esc(q.text)}</div>${q.hint ? `<div class="q-hint">💡 ${esc(q.hint)}</div>` : ''}
+      <div class="q-card"><div class="q-step">${esc(step.title)} · ${inStep.indexOf(q) + 1}/${inStep.length}</div>${q.tag ? `<span class="q-tag ${q.kind}">${esc(q.tag)}</span>` : ''}<div class="q-title">${q.id}. ${esc(q.text)}</div>${q.hint ? `<div class="q-hint">💡 ${esc(q.hint)}</div>` : ''}
+        ${q.frames?.length ? `<div class="helper"><div class="hl">✏️ 이렇게 시작해 보세요 <span class="muted">(누르면 답 칸에 들어가요)</span></div>${q.frames.map((f, k) => `<button class="frame-btn" data-f="${k}">${esc(f)}</button>`).join('')}</div>` : ''}
+        ${q.words?.length ? `<div class="helper"><div class="hl">🧩 낱말 도우미</div><div class="words">${q.words.map((w, k) => `<button class="word" data-w="${k}">${esc(w)}</button>`).join('')}</div></div>` : ''}
         <textarea class="answer" id="ans" maxlength="1500" placeholder="여기에 써 보세요.">${esc(ans[q.id] || '')}</textarea>
         <div class="savestate"><span id="saveTxt"></span><span id="cnt"></span></div>
         <div class="row mt" style="justify-content:space-between"><button class="btn" id="prevQ" ${AS.idx ? '' : 'disabled'}>← 이전</button><button class="btn gold" id="nextQ2">${AS.idx === QUESTIONS.length - 1 ? '최종 확인 →' : '다음 →'}</button></div></div></div>`);
   bindNav(); renderViewer(q.step);
   const ta = $('#ans'), cnt = () => $('#cnt').textContent = `${ta.value.length} / 1500자`; cnt();
   ta.oninput = () => { ans[q.id] = ta.value; AS.dirty.add(q.id); backupAssess(); cnt(); scheduleSave(1500); };
+  const insert = (txt, asLine) => { const st = ta.selectionStart ?? ta.value.length, en = ta.selectionEnd ?? st; let pre = ta.value.slice(0, st), post = ta.value.slice(en);
+    if (asLine && pre && !/\n$/.test(pre)) pre += pre.endsWith(' ') ? '' : ' ';
+    else if (!asLine && pre && !/[\s(]$/.test(pre)) pre += ' ';
+    ta.value = (pre + txt + post).slice(0, 1500); const pos = Math.min((pre + txt).length, ta.value.length);
+    const blank = asLine ? ta.value.indexOf('___', pre.length) : -1;
+    ta.focus(); if (blank >= 0 && blank < pre.length + txt.length) ta.setSelectionRange(blank, blank + 3); else ta.setSelectionRange(pos, pos); ta.oninput(); };
+  $$('.frame-btn').forEach(b => b.onclick = () => insert(q.frames[+b.dataset.f], true));
+  $$('.word').forEach(b => b.onclick = () => { const st = ta.selectionStart, en = ta.selectionEnd;
+    if (ta.value.slice(st, en) === '___') { ta.setRangeText(q.words[+b.dataset.w], st, en, 'end'); const nb = ta.value.indexOf('___', st); ta.focus(); if (nb >= 0) ta.setSelectionRange(nb, nb + 3); ta.oninput(); }
+    else insert(q.words[+b.dataset.w], false); });
   $('#prevQ').onclick = () => gotoQ(AS.idx - 1);
   $('#nextQ2').onclick = () => AS.idx === QUESTIONS.length - 1 ? showReview() : gotoQ(AS.idx + 1);
   $$('.dots button').forEach(b => b.onclick = () => b.dataset.i === 'review' ? showReview() : gotoQ(+b.dataset.i));
@@ -1235,6 +1270,7 @@ function showReview() {
   flushAssess(); const ans = S.assess.answers, empty = QUESTIONS.filter(q => !String(ans[q.id] || '').trim());
   app().innerHTML = shell('assess', `<div class="card"><div class="kick">최종 확인</div><h2 style="margin:6px 0">내 감상 보고서를 다시 읽어 보세요</h2>
     ${empty.length ? `<div class="warnbox">아직 쓰지 않은 문항이 ${empty.length}개 있어요: ${empty.map(q => q.id).join(', ')}</div>` : '<div class="okbox">모든 문항을 썼어요! 근거가 잘 들어갔는지 한 번 더 확인해 보세요.</div>'}
+    ${(() => { const bl = QUESTIONS.filter(q => String(ans[q.id] || '').includes('___')); return bl.length ? `<div class="warnbox mt">빈칸(___)이 남아 있는 문항이 있어요: ${bl.map(q => q.id).join(', ')} — 빈칸을 채우거나 지워 주세요.</div>` : ''; })()}
     ${STEPS.map(st => `<h3 class="mt">${esc(st.title)}</h3>` + QUESTIONS.filter(q => q.step === st.id).map(q => { const v = String(ans[q.id] || '').trim(); return `<div class="rv-item ${v ? '' : 'empty'}"><div class="rq">${q.id}. ${esc(q.text)}</div><div class="ra">${v ? esc(v) : '<b>아직 쓰지 않았어요</b>'}</div><div style="text-align:right"><button class="btn xs" data-edit="${q.id}">고치기</button></div></div>`; }).join('')).join('')}
     <div class="row mt" style="justify-content:space-between"><button class="btn" id="back">← 문항으로</button><button class="btn gold lg" id="submit">보고서 제출하기</button></div></div>`);
   bindNav(); saveText();
@@ -1272,7 +1308,7 @@ const GRADING_SYSTEM = `너는 초등학교 5학년 미술 수행평가(감상 �
 반드시 지킬 원칙:
 1. 학생의 다양한 해석을 존중한다. 주제와 작가의 생각은 하나의 정답을 강요하지 않는다.
 2. 작품에서 실제로 볼 수 있는 시각적 근거(색, 선, 붓질, 배치, 소재 등)를 들어 설명했다면 표현이 달라도 인정한다.
-3. 표현이 서툴러도 내용과 형식을 정확히 이해했다면 적절히 점수를 준다.
+3. 표현이 서툴러도 내용과 형식을 정확히 이해했다면 적절히 점수를 준다. 문항은 7개로 간단하며, 학생은 제시된 문장 틀과 낱말 도우미를 활용할 수 있다. 문장 틀을 채워 쓴 답도 작품에 맞게 채웠다면 정상적으로 인정하고, 빈칸(___)이 남아 있으면 그 부분만 쓰지 않은 것으로 본다. ‘조형 요소·원리’ 같은 용어를 쓰지 않아도 관찰 내용이 맞으면 인정한다.
 4. 답변의 길이, 문체, 맞춤법만을 이유로 감점하지 않는다. 길다고 높은 점수를 주지 않는다. 같은 말의 반복은 가점하지 않는다.
 5. 재료·연도·작가의 의도처럼 확인이 필요한 사실은 제공된 공식 작품 정보와 참고 자료에만 근거한다. 자료에 없는 사실을 만들어 내지 않는다.
 6. 학생 답변에서 실제로 확인할 수 있는 내용만 근거로 삼는다. evidence에는 학생 답변의 문구를 그대로 짧게 인용하고 앞에 문항 번호를 붙인다. 예: "A5: 노란 꽃과 파란 배경이 대비된다"
@@ -1682,7 +1718,7 @@ async function genComment(no) {
 [${g?.final ? '교사 최종 채점' : 'AI 채점 초안(교사 미확정)'} 항목별 근거]\n${lines}
 [잘한 점] ${a?.strengths?.join(' / ') || '-'}
 [교사 평가 의견] ${g?.comment || '-'}
-[학생 답안 — 종합 감상(D1)·비교(C5)]\nD1: ${String(as?.answers?.D1 || '').slice(0, 600) || '(없음)'}\nC5: ${String(as?.answers?.C5 || '').slice(0, 400) || '(없음)'}
+[학생 답안 — 비교(C2)·느낌과 근거(C3)]\nC2: ${String(as?.answers?.C2 || '').slice(0, 500) || '(없음)'}\nC3: ${String(as?.answers?.C3 || '').slice(0, 500) || '(없음)'}
 [교사 관찰 기록 — 이것만 태도 근거로 사용]\n${obs || '없음 (태도·협력 내용은 쓰지 말 것)'}
 [이미 다른 학생에게 쓴 문장 — 시작 표현과 구조가 겹치지 않게]\n${others.slice(-10).map(t => '· ' + t.slice(0, 40)).join('\n') || '(없음)'}`;
   let t = '';
@@ -1715,7 +1751,7 @@ const commentSheet = () => ({ name: '종합의견', rows: [['번호', '이름', 
 /* ---------- 내보내기 ---------- */
 function tExport() {
   $('.t-main').innerHTML = `<div class="t-head"><h1>⬇️ 내보내기</h1></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
-    ${[['all', '📦 학급 전체 자료 (엑셀 한 파일)', '명단·복습 게임·답안·AI 채점·최종 채점·종합의견을 시트별로'], ['grade', '✍️ 최종 채점 결과', '항목별 점수 · 총점 · 상중하'], ['ai', '🤖 AI 채점 결과', '점수·판정·근거·확인 필요 사유'], ['answers', '📝 학생 답안 원문', '학생 × 18문항'], ['game', '🎮 복습 게임 결과', '단계·점수·정답률'], ['comment', '📝 학기말 종합의견', '번호순 엑셀']].map(([k, t, d]) => `<button class="card" data-ex="${k}" style="text-align:left"><b style="font-size:17px">${t}</b><div class="small muted mt">${d}</div></button>`).join('')}</div>
+    ${[['all', '📦 학급 전체 자료 (엑셀 한 파일)', '명단·복습 게임·답안·AI 채점·최종 채점·종합의견을 시트별로'], ['grade', '✍️ 최종 채점 결과', '항목별 점수 · 총점 · 상중하'], ['ai', '🤖 AI 채점 결과', '점수·판정·근거·확인 필요 사유'], ['answers', '📝 학생 답안 원문', '학생 × ' + QUESTIONS.length + '문항'], ['game', '🎮 복습 게임 결과', '단계·점수·정답률'], ['comment', '📝 학기말 종합의견', '번호순 엑셀']].map(([k, t, d]) => `<button class="card" data-ex="${k}" style="text-align:left"><b style="font-size:17px">${t}</b><div class="small muted mt">${d}</div></button>`).join('')}</div>
     <p class="small muted mt">파일에 학생 이름이 들어 있으니 학교 업무용 기기에만 보관하세요.</p>`;
   $$('[data-ex]').forEach(b => b.onclick = async () => { b.disabled = true; try { await doExport(b.dataset.ex); } catch (e) { console.error(e); toast('내보내기 오류: ' + e.message, 'err'); } b.disabled = false; });
 }
